@@ -76,7 +76,7 @@ Threading Issues
 
 ![Chapter 7.5 Review__2](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/11/Chapter%207.5%20Review__2.jpg)
 ### 进程调度算法
-==重点，一定会考==
+**重点，一定会考**
 6种，其中FCFS、SJF和优先级调度考的频率很高![Chapter 5 CPU Scheduling__3](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/11/Chapter%205%20CPU%20Scheduling__3.png)这张表会考选择题                                                                                                                                                   
 高响应比优先：等待时间/执行时间 + 1
 

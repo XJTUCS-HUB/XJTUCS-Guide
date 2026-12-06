@@ -109,7 +109,7 @@ Release() {
 ## Semaphore
 
 一个特殊的整数变量
-==🔴考试的一个小题：==
+**🔴考试的一个小题：**
 ![Chapter 6 Process Synchronization__6](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/11/Chapter%206%20Process%20Synchronization__6.png)
 - 自旋锁：一直占用 CPU 的时间片去循环获取锁，直到获取到为止。
 - 非自旋锁：当前线程进入阻塞，CPU 可以去执行其他进程，等待被唤醒后线程才重新获取锁。
@@ -187,7 +187,7 @@ AND 思路：同时申请左手和右手的筷子
 
 ### Discussion about Semaphores
 
-==🔴常考的题目：在某种状态下状态量的值是多少==
+**🔴常考的题目：在某种状态下状态量的值是多少**
 ![Chapter 6 Process Synchronization__10](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/11/Chapter%206%20Process%20Synchronization__10.png)
 
 > **【注】口诀**

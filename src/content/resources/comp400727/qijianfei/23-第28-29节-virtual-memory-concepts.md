@@ -108,7 +108,7 @@ Thrashing是什么？ 不停的在硬盘和内存之间拷贝，当working set�
 ![第28&29节 Virtual Memory Concepts__4](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/06/%E7%AC%AC28%2629%E8%8A%82%20Virtual%20Memory%20Concepts__4.png)
 
 那么，代价是什么呢？
-==两访问L1 Cache，太慢了！==
+**两访问L1 Cache，太慢了！**
 
 ## TLB
 
@@ -125,8 +125,8 @@ Thrashing是什么？ 不停的在硬盘和内存之间拷贝，当working set�
 ![第28&29节 Virtual Memory Concepts__6](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/06/%E7%AC%AC28%2629%E8%8A%82%20Virtual%20Memory%20Concepts__6.png)
 ![第28&29节 Virtual Memory Concepts__7](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/06/%E7%AC%AC28%2629%E8%8A%82%20Virtual%20Memory%20Concepts__7.png)
 
->[!NOTE]
->同样大小的TLB与L1 Cache，谁的命中率高？==TLB!==
+> **【注】**
+>同样大小的TLB与L1 Cache，谁的命中率高？**TLB!**
 
 关键在于考虑空间局部性和时间局部性的时候，TLB只需要存放的是page的地址，可以容纳更多的地址！（优美的设计）
 

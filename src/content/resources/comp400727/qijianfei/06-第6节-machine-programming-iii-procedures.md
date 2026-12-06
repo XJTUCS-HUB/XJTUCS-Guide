@@ -15,7 +15,7 @@ order: 6
 
 统一的寄存器规范：**ABI**（Application Binary Interface）
 
->[!TIP]
+> **【提示】**
 >不同的操作系统有不同的ABI.
 
 # Stack Structure
@@ -35,7 +35,7 @@ order: 6
 - 将栈指针寄存器 `%rsp` 的值 **加 8**
 - 将数据存储到Dest
 
->[!WARNING]
+> **【注意】**
 >Value is copied;it remains in memory at old %rsp.
 
 
@@ -76,7 +76,7 @@ API约定函数调用**前六个参数保存在指定寄存器中**，多于六�
 
 **重要原则**：一个函数不应当修改其他函数栈帧中的内容，那里面存放着其他函数需要的重要数据。
 函数执行结束时，栈帧中的数据已失效。返回后，该栈帧被**释放**，栈空间可供其他函数使用。
->[!NOTE]
+> **【注】**
 >寄存器没有地址，只有内存有地址。因此需要保存的数据必须存储在栈中。
 接下来的详细内容建议参考[ppt](https://xjtu-ics.github.io/sp-2026/assets/slides/05-machine-procedures.pdf)
 
@@ -98,7 +98,7 @@ API约定函数调用**前六个参数保存在指定寄存器中**，多于六�
 
 ![](https://xjtu-ics.github.io/textbook/notes/chapter3/image/chapter3-sec7-5.png)
 
->[!TIP]
+> **【提示】**
 >不同的 ABI 规定了不同寄存器的保存约定。x86-64 中通常 %rax、%rcx、%rdx 等为 Caller Saved，%rbx、%r12-r15 等为 Callee Saved。
 
 # Recursion 递归

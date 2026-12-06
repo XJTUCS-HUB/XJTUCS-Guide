@@ -19,7 +19,7 @@ order: 5
 | ZF  | Zero Flag     | 零标志，运算结果为0时置1     |
 | SF  | Sign Flag     | 符号标志，运算结果为负时置1    |
 | OF  | Overflow Flag | 溢出标志，有符号整数运算溢出时置1 |
->[!TIP]
+> **【提示】**
 >CPU本身不区分数的符号，之所以CF和OF功能不一样是为编译器服务的
 
 Compare Instruction和Test Instruction 不会将结果存储，而是暂存为寄存器的条件码
@@ -40,7 +40,7 @@ test a,b ：计算b&a的值
 ![第5节 Machine Programming IIControl__3](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/03/%E7%AC%AC5%E8%8A%82%20Machine%20Programming%20IIControl__3.png)
 
 
->[!TIP]
+> **【提示】**
 >val = test ? s1 : s2其实在运行时比if else 要快
 
 # Conditional Operations
