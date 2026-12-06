@@ -10,7 +10,7 @@ order: 7
 
 数组和结构体的本质区别是：数组存储的是一系列本质相同的数据。
 
->[!TIP]
+> **【提示】**
 >Memory locations do not have data types.
 
 ## Array Allocation

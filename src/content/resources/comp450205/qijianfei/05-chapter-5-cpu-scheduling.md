@@ -16,7 +16,7 @@ CPU的执行周期和I/O的等待周期是交错的
 - 大部分的CPU周期是短周期，少量CPU周期是长周期
 - I/O密集型进程CPU区间短而频繁，CPU密集型进程CPU区间长而稀少，调度需兼顾两者
 ### Scheme
-就绪的程序处于就绪队列里面，等待CPU的调度 见[Chapter 3 Processes](03-chapter-3-processes#process-state)
+就绪的程序处于就绪队列里面，等待CPU的调度 见[Chapter 3 Processes](../03-chapter-3-processes/#process-state)
 
 **抢占式**与**非抢占式**的逻辑贯穿整个系统设计
 ![Chapter 5 CPU Scheduling__1](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/11/Chapter%205%20CPU%20Scheduling__1.jpg)
@@ -140,7 +140,7 @@ Distinction between user-level and kernel-level threads
 
 API 允许在创建线程时指定 PCS 或 SCS
 
-==🔴本章最难的题目就在这一块==
+**🔴本章最难的题目就在这一块**
 ![Chapter 5 CPU Scheduling__8](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/11/Chapter%205%20CPU%20Scheduling__8.png)
 具体分析过程可以跟着ppt走一遍，感觉很有必要
 
@@ -162,7 +162,7 @@ SMP中，所有进程在共有的就绪队列中
 
 事件延迟：从事件发生到事件得到服务的这段时间
 
->[!NOTE]
+> **【注】**
 >大多数RTOS执行基于优先级的抢占式任务调度，高优先级等于高响应需求
 
 嵌套抢占
@@ -215,7 +215,7 @@ Queueing models
 	(2)  **优先级原则**。为紧迫的作业赋予较高的优先级，这种作业到达系统，或者由阻塞状态被唤醒后，若其优先级高于当前运行的进程的优先级，可以抢占其CPU。
 	(3)  **短作业**（进程）优先原则。若一个作业（进程）到达系统，其运行长度比当前运行的进程长度明显的短，则抢占它的CPU
 2. 调度算法
-	(1)  批处理系统适合的调度算法有：先进先出（FIFO）、短进程优先（SPF）、优先级调度（PRI）和高响应比优先（RF）。==🟢除了轮转基本都可以==
+	(1)  批处理系统适合的调度算法有：先进先出（FIFO）、短进程优先（SPF）、优先级调度（PRI）和高响应比优先（RF）。**🟢除了轮转基本都可以**
 	(2)  分时系统适合轮转法（RR）调度。
 	(3)  实时系统中适合的算法：优先级调度。
 ![Chapter 5 CPU Scheduling__12](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/11/Chapter%205%20CPU%20Scheduling__12.png)

@@ -78,7 +78,7 @@ Assembly code 汇编语言
 3. Memory：从寄存器给出的地址开始，连续 **8** 个字节的内存（如`（%rax）`，要加括号）
 ![Pasted image 20260317111728](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/03/Pasted%20image%2020260317111728.png)
 
-> [!TIP]
+> **【提示】**
 > 本课程使用 **AT&T** 风格语法，这是 GCC、OBJDUMP 等工具的默认格式；不同于 Microsoft 或 Intel 官方文档使用的 **Intel** 格式。
 
 ### 寻址模式 (Addressing Modes)
@@ -123,7 +123,7 @@ Assembly code 汇编语言
 | `sarq k, D` | D ← D >>ₐ k | 算术右移 |
 | `shrq k, D` | D ← D >>ₗ k | 逻辑右移 |
 
-> [!NOTE]
+> **【注】**
 > leaq（Load Effective Address）指令实际上不访问内存，只是计算地址。常用于算术运算，如 `leaq 7(%rdi,%rdi,4), %rax` 可实现 `rax = 5*rdi + 7`。
   
 ![Pasted image 20260317115054](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/03/Pasted%20image%2020260317115054.png)

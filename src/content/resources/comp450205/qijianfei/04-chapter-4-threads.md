@@ -46,7 +46,7 @@ A thread is called a light-weighed process
 
 线程上下文切换与调度也由库来完成
 
->[!NOTE]
+> **【注】**
 >内核不知道用户级线程的存在
 
 又可以分为：

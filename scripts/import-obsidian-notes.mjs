@@ -52,6 +52,8 @@ for (const record of records) {
   body = stripFrontmatter(body);
   body = body.replace(courseTagPattern, '');
   body = rewriteCallouts(body);
+  body = rewriteHighlights(body);
+  body = normalizeMathBlocks(body);
   body = body.replace(/!\[([^\]\n]*?)\|(\d+)\]/g, '![$1]');
   body = rewriteWikiSyntax(body, record);
   body = rewriteMarkdownLinks(body, record);
@@ -85,11 +87,66 @@ function stripFrontmatter(value) {
 }
 
 function rewriteCallouts(value) {
-  return value.replace(/^> \[!(NOTE|TIP|WARNING|INFO|IMPORTANT|CAUTION)\][ \t]*(.*)$/gim, (_, type, rest) => {
+  return value.replace(/^>[ \t]*\[!(NOTE|TIP|WARNING|INFO|IMPORTANT|CAUTION)\][ \t]*(.*)$/gim, (_, type, rest) => {
     const label = calloutLabels[type.toLowerCase()];
-    const title = rest.trim();
+    const title = rest.trim().replace(/\*\*/g, '');
     return title ? `> **【${label}】${title}**` : `> **【${label}】**`;
   });
+}
+
+function rewriteHighlights(value) {
+  const lines = value.split('\n');
+  let inFence = false;
+  for (let i = 0; i < lines.length; i += 1) {
+    if (/^\s*(```|~~~)/.test(lines[i])) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    // 跳过行内代码 `...`，只把 Obsidian 高亮 ==...== 转为加粗 **...**
+    lines[i] = lines[i]
+      .split(/(`[^`\n]*`)/g)
+      .map((part, idx) => (idx % 2 === 1 ? part : part.replace(/==([^=\n]+)==/g, '**$1**')))
+      .join('');
+  }
+  return lines.join('\n');
+}
+
+// remark-math 要求多行 $$ 块的起止 $$ 各自独占一行；若开头的 $$ 独占一行而结尾的 $$ 紧贴在公式行尾，
+// 会导致整段后续正文都被吞入公式块并触发 KaTeX 报错。
+function normalizeMathBlocks(value) {
+  const lines = value.split('\n');
+  const out = [];
+  let inFence = false;
+  let inMath = false;
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      out.push(line);
+      continue;
+    }
+    if (inFence) {
+      out.push(line);
+      continue;
+    }
+    const trimmed = line.trim();
+    if (!inMath) {
+      if (trimmed === '$$') {
+        inMath = true;
+      }
+      out.push(line);
+    } else if (trimmed === '$$') {
+      inMath = false;
+      out.push(line);
+    } else if (trimmed.endsWith('$$') && !trimmed.startsWith('$$')) {
+      out.push(line.replace(/\$\$\s*$/, ''));
+      out.push('$$');
+      inMath = false;
+    } else {
+      out.push(line);
+    }
+  }
+  return out.join('\n');
 }
 
 function rewriteWikiSyntax(value, current) {
@@ -126,9 +183,9 @@ function resourceUrl(current, record, anchor = '') {
   const hash = anchor ? `#${astroSlug(anchor)}` : '';
   const currentPath = `/resources/${current.slug}/${current.contributor.slug}/${current.id}/`;
   const targetPath = `/resources/${record.slug}/${record.contributor.slug}/${record.id}/`;
-  const fromDir = path.posix.dirname(currentPath);
-  const href = path.posix.relative(fromDir, targetPath) || './';
-  return `${href}${hash}`;
+  const rel = path.posix.relative(currentPath, targetPath);
+  if (!rel) return hash || './';
+  return `${rel}/${hash}`;
 }
 
 // 把「#标题」补成「# 标题」，但跳过 ``` 代码块内的行（例如 #pragma）。

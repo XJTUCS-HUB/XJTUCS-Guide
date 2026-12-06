@@ -24,7 +24,7 @@ order: 19
 
 Hardware Control Language (HCL)
 
-[第4章 可编程逻辑器件](../../eelc400105/04-第4章-可编程逻辑器件/)
+[第4章 可编程逻辑器件](../../../eelc400105/qijianfei/04-第4章-可编程逻辑器件/)
 
 ## Bit-Level & Word-Level Multiplexor
 
@@ -48,7 +48,7 @@ int Out =[
 学科交融这一块
 ## Store 1 Bit
 
-通过双稳态元器件来实现存储0和1，详见[第3章 时序逻辑电路](../../eelc400105/03-第3章-时序逻辑电路/#3.2%20%E6%97%B6%E5%BA%8F%E7%94%B5%E8%B7%AF%E7%9A%84%E5%8F%8C%E7%A8%B3%E6%80%81%E5%85%83%E4%BB%B6)
+通过双稳态元器件来实现存储0和1，详见[第3章 时序逻辑电路](../../../eelc400105/qijianfei/03-第3章-时序逻辑电路/#32-时序电路的双稳态元件)
 
 ![第23节 Processor ArchitectureLogical Design__4](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/06/%E7%AC%AC23%E8%8A%82%20Processor%20ArchitectureLogical%20Design__4.png)
 
