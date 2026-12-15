@@ -50,7 +50,7 @@ kernel code（a shared chunk of memory-resident OS code）实现Context Switch�
 	进程已经终止，但是上层进程还没有被通知。
 main函数也是有返回值的，是因为它也是有parent process的——void exit(int status)
 
->[!TIP]
+> **【提示】**
 >exit is called once but never returns
 
 ## Creating Processes
@@ -59,7 +59,7 @@ main函数也是有返回值的，是因为它也是有parent process的——vo
 父进程通过`fork`函数创建一个新的子进程。
 `int fork(void) `
 fork进行两次返回，向子进程返回0，向父进程返回child's PID
->[!TIP]
+> **【提示】**
 >fork is interesting (and often confusing) because it is called once but returns twice
 
 ![第21&22节 Processes and Multitasking__2](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/06/%E7%AC%AC21%2622%E8%8A%82%20Processes%20and%20Multitasking__2.png)
@@ -160,7 +160,7 @@ void fork11() {
 ```c
 int execve(char *filename, char *argv[], char *envp[])
 ```
->[!TIP]
+> **【提示】**
 >execve called once and never returns
 
 ![第21&22节 Processes and Multitasking__7](https://pub-e7c93c0b727d457c895b016a26707158.r2.dev/2026/06/%E7%AC%AC21%2622%E8%8A%82%20Processes%20and%20Multitasking__7.png)

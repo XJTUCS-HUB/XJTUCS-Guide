@@ -26,7 +26,7 @@ Efficiency:
 
 所有的符号定义存储在Symbol table的独立空间，包含name，size和location
 
->[!WARNING]
+> **【注意】**
 >During symbol resolution step, the linker associates each symbol reference with exactly one symbol definition.
 
 ## Step 2: Relocation

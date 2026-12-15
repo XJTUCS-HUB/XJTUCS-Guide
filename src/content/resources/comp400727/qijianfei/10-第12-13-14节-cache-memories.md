@@ -67,7 +67,7 @@ What to do on a write-miss?
 
 因缓存缺失而额外需要的时间
 
->[!WARNING]
+> **【注意】**
 >99%的hit rate的效率是97% hit rate的两倍，所以我们使用miss rate来表示性能而不是hit rate
 
 ## 如何优化出“缓存友好代码”

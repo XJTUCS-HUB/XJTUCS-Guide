@@ -18,13 +18,13 @@ const creditsLabel = (credits?: number) => credits ?? '待核对';
         <p class="eyebrow">XJTU · Computer Science</p>
         <h1 class="serif">西安交通大学<br />计算机课程指南</h1>
         <p class="lede">由计算机专业学生共同维护，汇集课程介绍、学习资料与经验。</p>
-        <div class="quick-links"><span>常用入口</span><a href={withBase('/courses/')}>专业必修</a><a href={withBase('/courses/')}>专业选修</a><a href={withBase('/contribute/')}>提交资料</a></div>
+        <div class="quick-links"><span>常用入口</span><a href={withBase('/courses/#required-foundation')}>专业必修</a><a href={withBase('/courses/#elective')}>专业选修</a><a href={withBase('/contribute/')}>提交资料</a></div>
       </div>
       <aside class="course-map" aria-label="课程方向">
         <div class="map-head"><span>课程索引</span><small>按培养方案分类</small></div>
-        <a href={withBase('/courses/')}><strong>01</strong><span>专业基础</span></a>
-        <a href={withBase('/courses/')}><strong>02</strong><span>专业核心</span></a>
-        <a href={withBase('/courses/')}><strong>03</strong><span>专业选修</span></a>
+        <a href={withBase('/courses/#required-foundation')}><strong>01</strong><span>专业基础</span></a>
+        <a href={withBase('/courses/#required-core')}><strong>02</strong><span>专业核心</span></a>
+        <a href={withBase('/courses/#elective')}><strong>03</strong><span>专业选修</span></a>
       </aside>
     </div>
   </section>
